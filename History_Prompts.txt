@@ -1,0 +1,169 @@
+LỊCH SỬ CÁC CÂU PROMPT ĐIỀU HƯỚNG AI (HISTORY_PROMPTS.TXT)
+Học viên: [Học viên thực hiện]
+Môn học: AI-Assisted System Design
+Đề tài: Hệ thống Quản lý Chuỗi Phòng hát Karaoke & POS (Karaoke SmartPOS)
+
+Dưới đây là danh sách chuỗi Prompt được thiết kế theo các tiêu chuẩn Prompt Engineering nâng cao (bao gồm đầy đủ Vai trò, Ngữ cảnh, Nhiệm vụ, Ràng buộc và Yêu cầu đầu ra) được sử dụng tuần tự (Iterative Prompting) để điều hướng AI xây dựng tài liệu Đặc tả Yêu cầu Phần mềm (SRS) cho hệ thống Karaoke SmartPOS.
+
+================================================================================
+PROMPT 1: THIẾT LẬP BỐI CẢNH, CHỌN CHỦ ĐỀ VÀ PHÂN CHIA HỆ THỐNG
+================================================================================
+[VAI TRÒ]:
+Bạn là một Chuyên gia Tư vấn CNTT & Nhà phân tích hệ thống cao cấp (Senior IT Consultant & System Analyst) có nhiều kinh nghiệm thiết kế giải pháp phần mềm quản lý và bán lẻ.
+
+[NGỮ CẢNH]:
+Tôi đang thực hiện bài kiểm tra thực hành môn Thiết kế hệ thống hỗ trợ bởi AI (AI-Assisted System Design). Tôi chọn đề tài thiết kế "Hệ thống Quản lý Chuỗi Phòng hát Karaoke & POS" với tên thương mại là "Karaoke SmartPOS". Hệ thống này hướng tới tự động hóa quy trình vận hành và hạn chế thất thoát cho các chuỗi phòng hát quy mô lớn.
+
+[NHIỆM VỤ]:
+Hãy đề xuất cấu trúc tổng quan của hệ thống Karaoke SmartPOS bao gồm:
+1. Định nghĩa và mô tả vai trò của ít nhất 3 nhóm đối tượng người dùng (Actors) tham gia trực tiếp vào quy trình vận hành hệ thống.
+2. Phân chia hệ thống thành ít nhất 3 phân hệ (Modules) cốt lõi phục vụ các khâu: Đặt phòng, Bán hàng tại phòng (POS) và Tính tiền/Báo cáo.
+
+[RÀNG BUỘC]:
+- Công nghệ áp dụng: Backend viết bằng Java (Spring Boot, Spring Data JPA, Spring Security, Hibernate ORM), sử dụng cơ sở dữ liệu quan hệ MySQL và Redis làm cache trạng thái.
+- Thiết kế hệ thống phải có tính thực tiễn cao, giải quyết được bài toán vận hành chuỗi nhiều chi nhánh (multi-branch).
+
+[YÊU CẦU ĐẦU RA]:
+- Trình bày thông tin rõ ràng, mạch lạc bằng tiếng Việt.
+- Sử dụng bảng biểu để phân tách vai trò và quyền hạn của các Actors.
+- Liệt kê các phân hệ kèm theo các chức năng chính dưới dạng danh sách bullet points.
+
+
+================================================================================
+PROMPT 2: CHI TIẾT HÓA PHÂN HỆ 1 (BOOKING & ROOM MANAGEMENT)
+================================================================================
+[VAI TRÒ]:
+Bạn là một Nhà phân tích hệ thống (System Analyst) chuyên sâu về nghiệp vụ dịch vụ khách hàng và quản lý tài nguyên.
+
+[NGỮ CẢNH]:
+Tôi cần đi sâu vào chi tiết hóa "Phân hệ Đặt phòng & Quản lý Trạng thái Phòng" (Module 1) của hệ thống Karaoke SmartPOS đã thiết lập ở Prompt 1.
+
+[NHIỆM VỤ]:
+Hãy đặc tả chi tiết nghiệp vụ cho phân hệ này, tập trung vào:
+1. Phân loại phòng hát và cách quản lý đơn giá tương ứng.
+2. Vòng đời chuyển đổi trạng thái của phòng hát.
+3. Quy trình Đặt phòng trước trực tuyến và nghiệp vụ Check-in nhận phòng.
+
+[RÀNG BUỘC]:
+- Hệ thống phải hỗ trợ ít nhất 3 loại phòng: Vip, Thường, Royal với sức chứa (Capacity) khác nhau và đơn giá giờ hát khác nhau.
+- Vòng đời trạng thái phòng phải phản ánh theo thời gian thực (real-time state) gồm ít nhất 4 trạng thái: Available (Sẵn sàng), Occupied (Đang hát), Cleaning (Đang dọn dẹp), Maintenance (Bảo trì).
+- Java Backend phải có cơ chế tự động xử lý hủy lịch đặt phòng (Booking Expiration) sau 15 phút kể từ thời điểm hẹn nếu khách hàng không đến check-in. Hãy mô tả giải pháp kỹ thuật (ví dụ sử dụng Spring Scheduler hoặc Redis key expiration).
+
+[YÊU CẦU ĐẦU RA]:
+- Đặc tả chi tiết từng trạng thái phòng và điều kiện để chuyển đổi trạng thái.
+- Mô tả quy trình Check-in nhận phòng cho cả hai trường hợp: Khách đã đặt trước (Booking checked-in) và Khách vãng lai đến trực tiếp (Walk-in check-in).
+
+
+================================================================================
+PROMPT 3: CHI TIẾT HÓA PHÂN HỆ 2 VÀ 3 (POS & BILLING)
+================================================================================
+[VAI TRÒ]:
+Bạn là một Chuyên gia thiết kế giải pháp phần mềm và nghiệp vụ tài chính (Solution Architect & Business Analyst).
+
+[NGỮ CẢNH]:
+Tôi cần tiếp tục chi tiết hóa "Phân hệ POS & Order tại phòng qua QR" (Module 2) và "Phân hệ Thanh toán & Báo cáo doanh thu" (Module 3) của hệ thống Karaoke SmartPOS.
+
+[NHIỆM VỤ]:
+Hãy thiết kế chi tiết nghiệp vụ và giải thuật xử lý cho hai phân hệ này:
+1. Nghiệp vụ Order qua mã QR động tại phòng.
+2. Nghiệp vụ tính tiền giờ hát tự động, xử lý phụ thu cao điểm/cuối tuần và áp dụng tích lũy điểm/giảm giá.
+
+[RÀNG BUỘC]:
+- Mã QR tại mỗi phòng phải là mã QR động (Dynamic QR), liên kết với Session ID của phòng đang hoạt động và có cơ chế bảo mật (như mã hóa token AES, hết hạn khi Checkout) nhằm tránh trường hợp khách ngoài phòng hoặc người dùng phá hoại gửi order giả mạo.
+- Thuật toán tính tiền giờ hát: Thời gian tối thiểu tính tiền là 30 phút. Sau 30 phút đầu, thời gian hát được làm tròn lên theo block 15 phút (ví dụ: hát 65 phút tính tiền 75 phút). Hãy mô tả công thức toán học và viết logic code Java minh họa sử dụng `LocalDateTime` và `Duration`.
+- Quy tắc phụ thu: Tự động cộng thêm +20% vào đơn giá giờ hát khi rơi vào khung giờ cao điểm (18:00 - 23:00) hoặc ngày cuối tuần (Thứ bảy, Chủ nhật). Nếu thời gian hát của khách kéo dài từ giờ thường sang giờ cao điểm, Java Backend phải tự động tách biệt thời lượng của từng khung giờ để tính tiền chính xác.
+- Quy tắc tích điểm: Khách hàng thân thiết được tích lũy 5% giá trị hóa đơn thực tế sau giảm giá quy đổi thành điểm (1 điểm = 1.000 VNĐ).
+
+[YÊU CẦU ĐẦU RA]:
+- Cung cấp mô tả nghiệp vụ và giải thuật tính toán chi tiết rõ ràng.
+- Đưa ra đoạn mã giả hoặc mã Java (Spring Service) mẫu để tính toán thời gian làm tròn và chia tách khung giờ cao điểm.
+- Quy trình thanh toán cụ thể và cơ chế in hóa đơn.
+
+
+================================================================================
+PROMPT 4: XÂY DỰNG SƠ ĐỒ USE CASE BẰNG MÃ MERMAID
+================================================================================
+[VAI TRÒ]:
+Bạn là một Kiến trúc sư hệ thống (System Architect) chuyên trách thiết kế mô hình UML.
+
+[NGỮ CẢNH]:
+Tôi cần trực quan hóa luồng nghiệp vụ của hệ thống Karaoke SmartPOS thông qua sơ đồ Use Case UML để đưa vào tài liệu đặc tả SRS chính thức.
+
+[NHIỆM VỤ]:
+Hãy tạo mã nguồn Mermaid cho sơ đồ Use Case tổng quát của hệ thống. Sơ đồ cần thể hiện rõ sự tương tác của 3 Actors (Customer, Staff, Admin) với toàn bộ các tính năng cốt lõi của 3 phân hệ đã thiết kế ở các prompt trước.
+
+[RÀNG BUỘC]:
+- Sử dụng cú pháp Mermaid chuẩn, không bị lỗi cú pháp khi kết xuất.
+- Sử dụng định hướng sơ đồ thích hợp (như `graph TB` - Top to Bottom) để bố cục cân đối.
+- Toàn bộ các Use Case chức năng phải được gom nhóm bên trong một khối `subgraph` đại diện cho ranh giới hệ thống Karaoke SmartPOS.
+
+[YÊU CẦU ĐẦU RA]:
+- Cung cấp mã nguồn Mermaid sạch, không chứa ký tự lạ.
+- Giải thích ngắn gọn vai trò của các luồng liên kết chính trong sơ đồ.
+
+
+================================================================================
+PROMPT 5: XÂY DỰNG CƠ SỞ DỮ LIỆU VÀ SƠ ĐỒ ERD CHI TIẾT
+================================================================================
+[VAI TRÒ]:
+Bạn là một Chuyên gia thiết kế Cơ sở dữ liệu (Database Architect).
+
+[NGỮ CẢNH]:
+Tôi cần thiết kế cấu trúc lưu trữ dữ liệu quan hệ cho hệ thống Karaoke SmartPOS.
+
+[NHIỆM VỤ]:
+Hãy thực hiện hai nhiệm vụ sau:
+1. Viết mã nguồn Mermaid biểu diễn sơ đồ mối quan hệ thực thể (ERD) của hệ thống.
+2. Xây dựng từ điển dữ liệu (Data Dictionary) chi tiết cho các bảng cốt lõi của hệ thống.
+
+[RÀNG BUỘC]:
+- Sơ đồ ERD phải biểu diễn đầy đủ mối quan hệ (1-N, N-N, 1-1) giữa các bảng: Branch, RoomType, Room, Staff, Customer, Booking, Product, Order, OrderDetail, Invoice.
+- Từ điển dữ liệu phải cung cấp thông tin chi tiết cho các bảng quan trọng bao gồm: Branch, Room, Booking, Invoice.
+- Định rõ kiểu dữ liệu trong MySQL và kiểu dữ liệu tương ứng trong Class Entity Java (sử dụng các kiểu an toàn như `BigDecimal` cho tiền tệ, `LocalDateTime` cho ngày giờ để tương thích với JPA/Hibernate). Chỉ rõ các ràng buộc khóa ngoại (FK), khóa chính (PK), NOT NULL và UNIQUE.
+
+[YÊU CẦU ĐẦU RA]:
+- Mã nguồn Mermaid ERD không bị lỗi cú pháp.
+- Các bảng từ điển dữ liệu được trình bày dưới dạng bảng Markdown chuyên nghiệp.
+
+
+================================================================================
+PROMPT 6: THÊM USER STORIES VÀ CÁC YÊU CẦU PHI CHỨC NĂNG
+================================================================================
+[VAI TRÒ]:
+Bạn là một Quản lý sản phẩm (Product Owner) kết hợp Chuyên gia bảo mật và hạ tầng hệ thống.
+
+[NGỮ CẢNH]:
+Tôi cần hoàn thiện tài liệu SRS phần trải nghiệm người dùng thực tế và các cam kết phi chức năng về mặt kỹ thuật cho hệ thống Karaoke SmartPOS.
+
+[NHIỆM VỤ]:
+1. Xây dựng 3 User Stories tiêu biểu đại diện cho 3 quy trình cốt lõi của 3 Actors.
+2. Đặc tả các yêu cầu phi chức năng (Non-functional Requirements) cho hệ thống.
+
+[RÀNG BUỘC]:
+- Mỗi User Story phải viết theo cấu trúc chuẩn: "As a... I want to... So that..." và đi kèm tối thiểu 4 Tiêu chí chấp nhận (Acceptance Criteria - AC) chi tiết.
+- Các yêu cầu phi chức năng phải bao phủ các khía cạnh: Hiệu năng (Performance - cơ chế sử dụng Redis cache làm buffer lưu trạng thái phòng), Bảo mật (Security - Spring Security, mã hóa BCrypt cho mật khẩu, mã hóa AES cho QR token, phân quyền API dựa trên JWT Role) và Tính sẵn sàng (Availability).
+
+[YÊU CẦU ĐẦU RA]:
+- Trình bày mạch lạc, chia rõ từng mục User Stories và Yêu cầu phi chức năng.
+- Sử dụng văn phong đặc tả kỹ thuật, tránh viết chung chung.
+
+
+================================================================================
+PROMPT 7: ĐỊNH DẠNG TÀI LIỆU SRS CHUẨN HOÀN CHỈNH
+================================================================================
+[VAI TRÒ]:
+Bạn là một Chuyên gia viết tài liệu kỹ thuật (Technical Writer).
+
+[NGỮ CẢNH]:
+Tôi cần tổng hợp tất cả các kết quả phân tích từ các prompt trước để xuất ra tài liệu Đặc tả Yêu cầu Phần mềm (SRS) chính thức.
+
+[NHIỆM VỤ]:
+Hãy biên tập và cấu trúc lại toàn bộ các nội dung trên thành một tài liệu SRS thống nhất, khoa học bằng tiếng Việt.
+
+[RÀNG BUỘC]:
+- Tài liệu phải được chia thành 6 chương lớn rõ ràng (từ Giới thiệu, Đối tượng sử dụng, Thiết kế sơ đồ, Đặc tả chức năng, Thiết kế Database đến Yêu cầu phi chức năng).
+- Loại bỏ hoàn toàn các câu chào hỏi, lời dẫn, lời kết hoặc các lời thoại rác của AI (ví dụ: "Dưới đây là...", "Hy vọng tài liệu này giúp ích...", "Chúc bạn thi tốt...").
+- Tại các vị trí có sơ đồ Use Case và ERD, hãy chèn thẻ chỉ dẫn nhúng hình ảnh (để tôi có thể render mã Mermaid thành file ảnh PNG và nhúng vào tài liệu Word/PDF chính thức).
+
+[YÊU CẦU ĐẦU RA]:
+- Văn bản tài liệu SRS hoàn chỉnh, định dạng sạch đẹp, nghiêm túc, sẵn sàng để xuất bản.
